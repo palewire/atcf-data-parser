@@ -1,15 +1,15 @@
 """Configuration file for the Sphinx documentation builder."""
 
-import os
 import sys
-from datetime import datetime
+from datetime import UTC, datetime
+from pathlib import Path
 from typing import Any
 
 # Insert the parent directory into the path
-sys.path.insert(0, os.path.abspath("../"))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 project = "atcf-data-parser"
-year = datetime.now().year
+year = datetime.now(UTC).year
 copyright = f"{year} palewire"
 
 templates_path = ["_templates"]
@@ -31,7 +31,6 @@ autodoc_default_options = {
     "undoc-members": True,
     "show-inheritance": True,
 }
-autodoc_mock_imports = ["pytz"]
 
 extensions = [
     "myst_parser",

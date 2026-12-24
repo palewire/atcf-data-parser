@@ -2,23 +2,26 @@
 
 Clone the repository. Move into the directory on your terminal.
 
-Install dependencies for development.
+Install [uv](https://docs.astral.sh/uv/), then install the locked dependencies.
 
 ```sh
-pipenv sync --dev
+make bootstrap
 ```
 
 Install pre-commit to run a battery of automatic quick fixes against your work.
 
 ```sh
-pipenv run pre-commit install
+uv run pre-commit install
 ```
 
-Run tests.
+Run the fast checks, then the full suite (checks, tests, build and documentation) before you open a pull request.
 
 ```sh
-pipenv run pytest
+make check
+make verify
 ```
+
+`make help` lists every command. [`AGENTS.md`](AGENTS.md) has the longer guide, including how to use worktrees.
 
 ## Documentation
 
@@ -29,16 +32,16 @@ The configuration is stored in the `docs` directory. The default settings in `do
 To build the documentation as a bundle of HTML files, run the following command:
 
 ```zsh
-cd docs && pipenv run make html
+make docs-check
 ```
 
 You can launch a preview site with the following command:
 
 ```zsh
-cd docs && pipenv run make livehtml
+make serve-docs
 ```
 
-The documentation site is automatically built by a [GitHub Actions workflow](https://github.com/palewire/python-open-source-template/blob/main/.github/workflows/docs.yaml) that runs on every push to the repository. If you provide the proper credentials, it will also automatically publish the documentation to an Amazon S3 bucket after a push to the main branch.
+The documentation site is automatically built by a [GitHub Actions workflow](https://github.com/palewire/atcf-data-parser/blob/main/.github/workflows/docs.yaml) that runs on every push to the repository. If you provide the proper credentials, it will also automatically publish the documentation to an Amazon S3 bucket after a push to the main branch.
 
 ## Releasing
 
