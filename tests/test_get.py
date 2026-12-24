@@ -8,7 +8,7 @@ import requests
 from atcf_data_parser import get_dataframe
 
 
-@pytest.mark.vcr()
+@pytest.mark.vcr
 def test_get_dataframe():
     """Test some simple math."""
     url = "https://ftp.nhc.noaa.gov/atcf/aid_public/aep182023.dat.gz"

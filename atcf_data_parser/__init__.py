@@ -12,25 +12,21 @@ from retry import retry
 
 @retry()
 def get_gzipped_url(url: str, timeout: int | None = None) -> str:
-    """Open a gzipped file from a URL and return its contents as a strings.
+    """Open a gzipped file from a URL and return its contents as a string.
 
-    Parameters
-    ----------
-    url : str
-        URL of the gzipped file.
-    timeout : int or None
-        Maximum number of seconds to wait for the network request.
-        Defaults to None (no timeout).
+    A `requests.HTTPError` is raised if the URL returns an HTTP error status.
 
-    Returns
-    -------
-    str
+    Args:
+        url: URL of the gzipped file.
+        timeout: Maximum number of seconds to wait for the network request.
+            Defaults to None (no timeout).
+
+    Returns:
         The file contents as a string.
 
-    Examples
-    --------
-    >>> url = "https://ftp.nhc.noaa.gov/atcf/aid_public/aep182023.dat.gz"
-    >>> get_gzipped_url(url)
+    Examples:
+        >>> url = "https://ftp.nhc.noaa.gov/atcf/aid_public/aep182023.dat.gz"
+        >>> get_gzipped_url(url)  # doctest: +SKIP
     """
     # Read in the  URL
     r = requests.get(url, timeout=timeout)
@@ -54,28 +50,20 @@ def get_gzipped_url(url: str, timeout: int | None = None) -> str:
 def get_dataframe(url: str, timeout: int = 30) -> pd.DataFrame:
     """Parse a fixed-width file into a pandas DataFrame.
 
-    Parameters
-    ----------
-    url : str
-        URL of the gzipped file.
-    timeout : int
-        Maximum number of seconds to wait for network requests.
-        Defaults to 30 seconds.
+    A `requests.HTTPError` is raised if the URL does not exist or returns an
+    HTTP error status.
 
-    Returns
-    -------
-    pandas.DataFrame
+    Args:
+        url: URL of the gzipped file.
+        timeout: Maximum number of seconds to wait for network requests.
+            Defaults to 30 seconds.
+
+    Returns:
         DataFrame containing the parsed data.
 
-    Raises
-    ------
-    requests.HTTPError
-        If the URL does not exist or returns an HTTP error status.
-
-    Examples
-    --------
-    >>> url = "https://ftp.nhc.noaa.gov/atcf/aid_public/aep182023.dat.gz"
-    >>> get_dataframe(url)
+    Examples:
+        >>> url = "https://ftp.nhc.noaa.gov/atcf/aid_public/aep182023.dat.gz"
+        >>> get_dataframe(url)  # doctest: +SKIP
     """
     # Verify the URL exists before downloading
     head = requests.head(url, allow_redirects=True, timeout=timeout)

@@ -6,10 +6,10 @@ Intended to read the cyclone forecasts posted as gzipped files to [ftp.nhc.noaa.
 
 ## Installation
 
-Install the package from the Python Package Index (PyPI) with pipenv:
+Install the package from the Python Package Index (PyPI) with pip:
 
 ```bash
-pipenv install atcf-data-parser
+pip install atcf-data-parser
 ```
 
 ## Usage
