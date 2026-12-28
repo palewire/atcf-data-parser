@@ -2002,11 +2002,11 @@ wheels = [
 
 [[package]]
 name = "types-retry"
-version = "0.9.9.20250322"
+version = "0.9.9.20261202"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/4b/02/d2183adcbf136d314fd45214357f7b8d85f5a43f3ad05455b7a0932296ae/types_retry-0.9.9.20250322.tar.gz", hash = "sha256:2eaa6f4b832c187121056988bbe6d2d0b6f4eb03631fdc9752e2ac2802f7b726", size = 7741, upload-time = "2025-03-22T02:48:34.916Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/3a/21/8fea08c92678985c66b73b11d100f8b5e3cc3c5b83e1ef08f8f903f4998c/types_retry-0.9.9.20261202.tar.gz", hash = "sha256:3c3405844000f854346a98abffe924d0c4518072acf4b0ca23123a5015785a9f", size = 8020, upload-time = "2026-12-02T23:28:46.516Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/df/52/d7be523dafd0b4b54ce7678981092ef3c9235f659f5f1c0b72d37eb00355/types_retry-0.9.9.20250322-py3-none-any.whl", hash = "sha256:77cf8dbbe1640c6c471eafd5b9a4ce206f30b7faa6dac41a16cbcb18b1cc8ec2", size = 7718, upload-time = "2025-03-22T02:48:33.829Z" },
+    { url = "https://files.pythonhosted.org/packages/bd/09/8cfa80332a6950bb60bb9069e3a4cb1654d196406b87eb27c71cd6c9004c/types_retry-0.9.9.20261202-py3-none-any.whl", hash = "sha256:8faf0ee170fbe1bdc117a4cb43906c6a1ea0c8803f95b51fb09ac7615bca1663", size = 7669, upload-time = "2026-12-02T23:28:45.84Z" },
 ]
 
 [[package]]
